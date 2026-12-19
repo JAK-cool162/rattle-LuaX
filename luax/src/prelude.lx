@@ -275,6 +275,10 @@ impl float {
     extern fn sin(self) -> float;
     extern fn cos(self) -> float;
     extern fn tan(self) -> float;
+    // atan2(y, x): angle of the point (x, y), in radians, -pi..pi. Call as `y.atan2(x)`.
+    extern fn atan2(self, x: float) -> float;
+    extern fn asin(self) -> float;
+    extern fn acos(self) -> float;
     extern fn ln(self) -> float;
     extern fn exp(self) -> float;
     fn abs(self) -> float { if self < 0.0 { 0.0 - self } else { self } }

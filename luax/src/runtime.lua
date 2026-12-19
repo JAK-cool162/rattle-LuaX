@@ -501,6 +501,15 @@ local float_cos = math.cos
 -- @float_tan
 local float_tan = math.tan
 
+-- @float_atan2
+local float_atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
+
+-- @float_asin
+local float_asin = math.asin
+
+-- @float_acos
+local float_acos = math.acos
+
 -- @float_ln
 local float_ln = math.log
 

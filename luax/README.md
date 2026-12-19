@@ -84,6 +84,7 @@ Be aware of these before relying on it:
 - `&mut` to a number, bool or string (`fn f(n: &mut int)`) is rejected, because Lua passes them by value. Return the new value, or put it in a struct. String mutators like `s.push_str(..)` work on a variable or field (they compile to `s = s .. x`).
 - No modules or `use` (use several files), no items inside function bodies, no lifetimes, no `let ... else`, no labeled breaks, no `break` with a value, no struct update `..base`, no turbofish `::<T>`, no tuple structs, no `impl Display`, no bit operators.
 - Iterator adapters (`map`, `filter`, `enumerate`, `zip`, `rev`, ...) are **eager** and return a `Vec`. `iter()`/`collect()` are no-ops. There is no `iter_mut` and no `HashMap::entry`.
+- Float math: `sqrt`, `powf`, `sin`, `cos`, `tan`, `atan2` (call as `y.atan2(x)`), `asin`, `acos`, `ln`, `exp`, `floor`, `ceil`, `round`, `abs`, `min`, `max`, `clamp`.
 - `Vec::sort`/`max`/`min`/`sum` exist for `int`, `float` (and `sort` for `str`); use `sort_by(|a, b| a < b)` for anything else.
 - Integer overflow is not modeled; floats print like Rust (`{}` / `{:?}`) but very large/small values may differ in edge cases.
 - Top level is limited to ~190 definitions (Lua's 200-locals limit), checked at compile time.

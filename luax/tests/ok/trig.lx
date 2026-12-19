@@ -1,0 +1,7 @@
+fn main() {
+    println!("{:.4}", 1.0.atan2(1.0));
+    println!("{:.4}", 1.0.atan2(-1.0));
+    println!("{:.4}", (-1.0).atan2(-1.0));
+    println!("{:.4}", 0.5.asin());
+    println!("{:.4}", 0.5.acos());
+}
