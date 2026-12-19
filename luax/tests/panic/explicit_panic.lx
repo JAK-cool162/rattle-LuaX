@@ -1,0 +1,2 @@
+// expect: boom 42
+fn main() { panic!("boom {}", 42); }

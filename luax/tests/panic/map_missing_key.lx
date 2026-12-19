@@ -1,0 +1,5 @@
+// expect: key not found in HashMap
+fn main() {
+    let m: HashMap<str, int> = HashMap::new();
+    println!("{}", m["nope"]);
+}

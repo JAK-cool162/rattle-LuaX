@@ -1,0 +1,1 @@
+error: `if` and `else` branches have incompatible types: `int` and `str`

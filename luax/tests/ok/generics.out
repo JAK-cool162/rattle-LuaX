@@ -1,0 +1,11 @@
+2 Some("b") Some("b")
+Some("a") None 0
+3
+15
+2
+21
+Some(9) None
+Ok(11) Err("div by zero") Err("div by zero")
+Some(40) None
+42
+[5, 3, 3] 11

@@ -1,0 +1,32 @@
+[0, 1, 4, 9, 16] len=5 last=Some(16) first=Some(0)
+Some(16) [0, 1, 4, 9]
+[0, 99, 1, 4, 9] removed=0
+[9, 4, 1, 99] true false
+[1, 3, 5, 7, 9] max=Some(9) min=Some(1) sum=25
+[-1.0, 2.5, 9.75] 11.25
+None true
+[1, 4, 9, 16, 25, 36] [1, 3, 5]
+true false Some(4) Some(3)
+[1, 2] [5, 6]
+[(1, "a"), (2, "b"), (3, "c")]
+123456
+fig:9 pear:3 kiwi:1 
+3 [[1, 2], [3, 4]]
+[0, 0, 0, 0] [[1], []]
+2 Some(10) None 2
+true Some(2)
+1 -1
+1x3 2x2 3x1 
+10
+[Hello, World] hello, world 12
+true false true
+Some(7) None
+["a", "b", "", "c"]
+x+y+z
+ababab Hello
+Some(42) None Some(-7)
+Some(2.5) None
+foobar 6
+x/y/z
+["h", "é", "y"] 3
+1-"s"-2.2

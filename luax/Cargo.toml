@@ -1,0 +1,10 @@
+[package]
+name = "luax"
+version = "0.1.0"
+edition = "2021"
+description = "A Rust-like language that compiles to readable Luau, with type checking"
+
+[dependencies]
+
+[profile.release]
+opt-level = 2

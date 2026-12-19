@@ -1,0 +1,56 @@
+const LIMIT: int = 5;
+
+fn fib(n: int) -> int {
+    if n < 2 { n } else { fib(n - 1) + fib(n - 2) }
+}
+
+fn classify(n: int) -> str {
+    if n < 0 { "negative".to_string() } else if n == 0 { "zero".to_string() } else { "positive".to_string() }
+}
+
+fn main() {
+    // integer division and remainder truncate toward zero, like Rust
+    println!("{} {} {} {}", 7 / 2, -7 / 2, 7 / -2, -7 / -2);
+    println!("{} {} {} {}", 7 % 3, -7 % 3, 7 % -3, -7 % -3);
+    println!("{} {}", 7.0 / 2.0, 1.0 / 3.0);
+    println!("{} {} {}", 0.1 + 0.2, 3.0, 2.5e-3);
+    println!("{:.3} {:.0}", 3.14159, 2.5);
+    println!("{} {}", 2.pow(10), 17.min(4).max(2));
+    let x = 5;
+    let x = x * 2;
+    {
+        let x = "shadow";
+        println!("{}", x);
+    }
+    println!("{}", x);
+    let y = if x > 5 { x + 1 } else { x - 1 };
+    println!("{}", y);
+    println!("{}", classify(-3) + " " + &classify(0) + " " + &classify(9));
+    let mut acc = 0;
+    for i in 0..LIMIT { acc += i; }
+    for i in (0..LIMIT).rev() { print!("{} ", i); }
+    println!("");
+    for i in (0..10).step_by(4) { print!("{} ", i); }
+    println!("");
+    for i in 1..=3 { acc += i; }
+    println!("acc={}", acc);
+    println!("fib(15)={}", fib(15));
+    let f = 7 as float / 2.0;
+    let n = 9.99 as int;
+    let m = -9.99 as int;
+    println!("{} {} {} {}", f, n, m, true as int);
+    let s = "héllo";
+    println!("{} {} {}", s.len(), s.to_upper(), s.chars().len());
+    let (a, b) = (1, "two");
+    println!("{} {}", a, b);
+    let t = (1, (2.5, "x"));
+    println!("{:?} {}", t, (t.1).0);
+    let mut count = 0;
+    let r = loop {
+        count += 1;
+        if count == 4 { break; }
+    };
+    println!("{:?} {}", r, count);
+    println!("{}", !true || (1 < 2 && 2 <= 2));
+    println!("{}", "abc" < "abd");
+}

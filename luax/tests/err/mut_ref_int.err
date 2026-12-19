@@ -1,0 +1,1 @@
+error: `&mut int` is not supported: numbers, booleans and strings are passed by value in Luau

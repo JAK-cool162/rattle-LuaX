@@ -1,0 +1,1 @@
+error: `if` without `else` must have type `()`, but its block has type `int`

@@ -1,0 +1,3 @@
+struct C { n: int }
+fn f(c: &C) { c.n += 1; }
+fn main() { let c = C { n: 1 }; f(&c); }

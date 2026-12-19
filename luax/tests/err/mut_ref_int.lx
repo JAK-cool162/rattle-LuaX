@@ -1,0 +1,2 @@
+fn bump(n: &mut int) { *n += 1; }
+fn main() { let mut a = 1; bump(&mut a); println!("{}", a); }

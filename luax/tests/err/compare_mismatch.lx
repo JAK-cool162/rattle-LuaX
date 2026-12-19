@@ -1,0 +1,4 @@
+fn main() {
+    let a: int = 1;
+    if a == "1" { println!("eq"); }
+}

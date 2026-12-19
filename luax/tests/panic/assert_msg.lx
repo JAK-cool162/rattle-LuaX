@@ -1,0 +1,5 @@
+// expect: balance must be positive
+fn main() {
+    let b = -5;
+    assert!(b > 0, "balance must be positive");
+}

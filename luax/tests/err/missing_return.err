@@ -1,0 +1,1 @@
+error: mismatched types: function `f` returns `int` but its body ends without a value

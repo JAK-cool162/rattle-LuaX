@@ -1,0 +1,5 @@
+// expect: config missing
+fn main() {
+    let o: Option<int> = None;
+    o.expect("config missing");
+}

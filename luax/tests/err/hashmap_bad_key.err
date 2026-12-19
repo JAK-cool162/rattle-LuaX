@@ -1,0 +1,1 @@
+error: `HashMap` keys must be `int`, `str` or `bool`, found `float`

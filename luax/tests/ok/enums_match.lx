@@ -1,0 +1,72 @@
+enum Expr {
+    Num(int),
+    Add(Vec<Expr>),
+    Neg(Vec<Expr>),
+    Var { name: str },
+}
+
+enum Color { Red, Green, Blue }
+
+fn eval(e: &Expr) -> int {
+    match e {
+        Expr::Num(n) => *n,
+        Expr::Add(parts) => {
+            let mut s = 0;
+            for p in parts { s += eval(p); }
+            s
+        }
+        Expr::Neg(inner) => -eval(&inner[0]),
+        Expr::Var { name } => name.len(),
+    }
+}
+
+fn describe(n: int) -> str {
+    match n {
+        0 => "zero".to_string(),
+        1 | 2 | 3 => "small".to_string(),
+        4..=9 => "medium".to_string(),
+        x if x < 0 => "negative".to_string(),
+        _ => "large".to_string(),
+    }
+}
+
+fn name(c: &Color) -> str {
+    match c {
+        Color::Red => "red".to_string(),
+        Color::Green => "green".to_string(),
+        Color::Blue => "blue".to_string(),
+    }
+}
+
+fn pair(p: (bool, Option<int>)) -> str {
+    match p {
+        (true, Some(n)) if n > 10 => "big".to_string(),
+        (true, Some(_)) => "some".to_string(),
+        (true, None) => "none".to_string(),
+        (false, _) => "off".to_string(),
+    }
+}
+
+fn main() {
+    let e = Expr::Add(vec![Expr::Num(4), Expr::Neg(vec![Expr::Num(1)]), Expr::Var { name: "abc" }]);
+    println!("{}", eval(&e));
+    for n in [0, 2, 7, -5, 100] { print!("{} ", describe(n)); }
+    println!("");
+    println!("{} {}", name(&Color::Red), name(&Color::Blue));
+    println!("{} {} {} {}", pair((true, Some(50))), pair((true, Some(1))), pair((true, None)), pair((false, Some(1))));
+    let o: Option<int> = Some(3);
+    if let Some(x) = o { println!("got {}", x); }
+    let none: Option<int> = None;
+    if let Some(x) = none { println!("got {}", x); } else { println!("nothing"); }
+    let mut stack = vec![1, 2, 3];
+    while let Some(top) = stack.pop() { print!("{} ", top); }
+    println!("");
+    println!("{:?} {:?}", o.map(|x| x * 2), none.map(|x| x * 2));
+    println!("{} {}", o.unwrap_or(0), none.unwrap_or(-1));
+    println!("{:?}", o.and_then(|x| if x > 2 { Some(x + 1) } else { None }));
+    let r: Result<int, str> = Ok(2);
+    let bad: Result<int, str> = Err("boom".to_string());
+    println!("{:?} {:?} {}", r.map(|x| x + 1), bad.map_err(|e| e + "!"), r.is_ok());
+    println!("{:?}", o == Some(3));
+    println!("{}", Expr::Num(1) == Expr::Num(1));
+}

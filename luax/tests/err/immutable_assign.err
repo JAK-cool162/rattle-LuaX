@@ -1,0 +1,1 @@
+error: cannot assign to `count`, as it is not declared as mutable

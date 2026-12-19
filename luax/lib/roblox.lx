@@ -1,0 +1,70 @@
+// Starter bindings for the Roblox API. Each `#[lua = "..."]` template says how a
+// call is written in Luau: `$0` is the receiver (or first argument), `$1`... the
+// rest. Add what you need; a wrong template is a runtime error in Roblox, not a
+// compile error, so keep each one simple. NOT yet tested against real Roblox.
+
+extern type Instance;
+extern type Vector3;
+extern type Signal<T>;
+extern type Service;
+
+impl Instance {
+    #[lua = "Instance.new($0)"]
+    extern fn new(class_name: str) -> Instance;
+    #[lua = "$0:Destroy()"]
+    extern fn destroy(&self);
+    #[lua = "$0:Clone()"]
+    extern fn clone_instance(&self) -> Instance;
+    #[lua = "$0.Name"]
+    extern fn name(&self) -> str;
+    #[lua = "$0.Name = $1"]
+    extern fn set_name(&mut self, name: str);
+    #[lua = "$0.Parent = $1"]
+    extern fn set_parent(&mut self, parent: Instance);
+    #[lua = "$0.Position"]
+    extern fn position(&self) -> Vector3;
+    #[lua = "$0.Position = $1"]
+    extern fn set_position(&mut self, p: Vector3);
+    #[lua = "$0.Anchored = $1"]
+    extern fn set_anchored(&mut self, anchored: bool);
+    #[lua = "$0:FindFirstChild($1)"]
+    #[nilable]
+    extern fn find_first_child(&self, name: str) -> Option<Instance>;
+    #[lua = "$0.Touched"]
+    extern fn touched(&self) -> Signal<Instance>;
+}
+
+impl Vector3 {
+    #[lua = "Vector3.new($0, $1, $2)"]
+    extern fn new(x: float, y: float, z: float) -> Vector3;
+    #[lua = "$0.X"]
+    extern fn x(&self) -> float;
+    #[lua = "$0.Y"]
+    extern fn y(&self) -> float;
+    #[lua = "$0.Z"]
+    extern fn z(&self) -> float;
+    #[lua = "$0.Magnitude"]
+    extern fn magnitude(&self) -> float;
+    #[lua = "($0 + $1)"]
+    extern fn add(&self, other: Vector3) -> Vector3;
+}
+
+impl<T> Signal<T> {
+    #[lua = "$0:Connect($1)"]
+    extern fn connect(&self, handler: fn(T));
+}
+
+impl Service {
+    #[lua = "game:GetService($0)"]
+    extern fn get(name: str) -> Service;
+    #[lua = "$0.Heartbeat"]
+    extern fn heartbeat(&self) -> Signal<float>;
+}
+
+#[lua = "workspace"]
+extern fn workspace() -> Instance;
+#[lua = "task.wait($0)"]
+extern fn wait(seconds: float) -> float;
+#[lua = "task.spawn($0)"]
+extern fn spawn(f: fn());
+extern fn warn(msg: str);

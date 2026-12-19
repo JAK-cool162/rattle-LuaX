@@ -1,0 +1,1 @@
+error: type annotations needed: cannot infer the type `Vec<_>`

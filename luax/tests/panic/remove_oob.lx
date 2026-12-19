@@ -1,0 +1,5 @@
+// expect: removal index is out of bounds
+fn main() {
+    let mut v = vec![1, 2];
+    v.remove(7);
+}

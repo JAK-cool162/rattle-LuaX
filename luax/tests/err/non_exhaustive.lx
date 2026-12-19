@@ -1,0 +1,8 @@
+enum Shape { Circle(float), Square, Tri }
+fn name(s: &Shape) -> str {
+    match s {
+        Shape::Circle(_) => "c".to_string(),
+        Shape::Square => "s".to_string(),
+    }
+}
+fn main() { println!("{}", name(&Shape::Tri)); }

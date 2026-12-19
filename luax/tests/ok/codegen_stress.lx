@@ -1,0 +1,118 @@
+struct Acc { log: Vec<str> }
+impl Acc {
+    fn note(&mut self, tag: str, v: int) -> int { self.log.push(tag); v }
+}
+
+fn half(x: int) -> Option<int> { if x % 2 == 0 { Some(x / 2) } else { None } }
+fn quarter(x: int) -> Option<int> {
+    let h = half(x)? + half(x)?;
+    let q = half(h)?;
+    Some(q)
+}
+fn mutual_even(n: int) -> bool { if n == 0 { true } else { mutual_odd(n - 1) } }
+fn mutual_odd(n: int) -> bool { if n == 0 { false } else { mutual_even(n - 1) } }
+
+fn find_first_neg(v: &Vec<int>) -> int {
+    for x in v {
+        if x < 0 { return x; }
+    }
+    0
+}
+
+fn classify(n: int) -> int {
+    let r = match n {
+        0 => 100,
+        k if k > 50 => { return -1; }
+        k => k * 2,
+    };
+    r + 1
+}
+
+fn main() {
+    // 1. evaluation order: operands before a block expression must run first
+    let mut a = Acc { log: Vec::new() };
+    let r = a.note("a", 1) + { a.log.push("blk"); 10 } + a.note("c", 2);
+    println!("{} {:?}", r, a.log);
+
+    // 2. ? inside larger expressions
+    println!("{:?} {:?} {:?}", quarter(8), quarter(6), quarter(3));
+
+    // 3. && / || whose right side needs statements
+    let mut hits = 0;
+    let x = 5;
+    let t = x > 3 && match x { 5 => { hits += 1; true }, _ => false };
+    let f = x > 9 && match x { 5 => { hits += 100; true }, _ => false };
+    let g = x > 9 || { hits += 10; x == 5 };
+    println!("{} {} {} {}", t, f, g, hits);
+
+    // 4. shadowing inside the initializer's own scope
+    let y = 7;
+    let y = if y > 5 { y + 1 } else { y - 1 };
+    let y = match y { 8 => y * 10, _ => 0 };
+    println!("{}", y);
+
+    // 5. closures: per-iteration capture, shared mutable counter
+    let mut fs: Vec<fn() -> int> = Vec::new();
+    for i in 0..3 { fs.push(|| i * 10); }
+    let mut sum = 0;
+    for f in &fs { sum += f(); }
+    let mut n = 0;
+    let mut inc = || { n += 1; n };
+    inc();
+    inc();
+    println!("{} {}", sum, inc());
+
+    // 6. nested loops, continue and break inside match
+    let mut out = Vec::new();
+    for i in 0..4 {
+        for j in 0..4 {
+            match (i + j) % 3 {
+                0 => continue,
+                1 => {
+                    if j > 2 { break; }
+                    out.push(i * 10 + j);
+                }
+                _ => {}
+            }
+        }
+    }
+    println!("{:?}", out);
+
+    // 7. clone vs alias
+    let mut p = vec![1, 2];
+    let q = p.clone();
+    p.push(3);
+    let mut grid = vec![vec![0; 2]; 2];
+    let row = grid[0].clone();
+    grid[0][1] = 5;
+    println!("{:?} {:?} {:?} {:?}", p, q, grid, row);
+
+    // 8. tuples and destructuring everywhere
+    let pairs = vec![(1, "one"), (2, "two")];
+    let mut s = String::new();
+    for (n, name) in &pairs { s.push_str(&format!("{}={};", n, name)); }
+    let (lo, hi) = (3, 9);
+    let swap = |(a, b): (int, int)| (b, a);
+    let (u, v) = swap((lo, hi));
+    println!("{} {} {}", s, u, v);
+
+    // 9. nested options keep their structure
+    let nested: Option<Option<int>> = Some(None);
+    let flat: Option<Option<int>> = None;
+    println!("{:?} {:?} {} {}", nested, flat, nested.is_some(), nested == Some(None));
+
+    // 10. while with a condition that needs statements
+    let mut q2 = vec![3, 2, 1];
+    let mut popped = 0;
+    while match q2.pop() { Some(v) => { popped += v; true }, None => false } {}
+    println!("{}", popped);
+
+    // 11. early returns, mutual recursion
+    println!("{} {} {}", find_first_neg(&vec![4, -2, -9]), mutual_even(10), mutual_odd(7));
+    println!("{} {} {}", classify(0), classify(7), classify(80));
+
+    // 12. big expression with many spill points
+    let mut c = Acc { log: Vec::new() };
+    let total = c.note("1", 1) * 100 + if c.note("2", 2) > 1 { c.note("3", 3) } else { 0 } * 10 + c.note("4", 4);
+    println!("{} {:?}", total, c.log);
+}

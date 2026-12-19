@@ -1,0 +1,1 @@
+error: `?` on a `Result` needs the function to return `Result<_, str>`, but it returns `()`

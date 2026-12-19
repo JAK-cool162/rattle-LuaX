@@ -1,0 +1,5 @@
+// expect: called `Option::unwrap()` on a `None` value
+fn main() {
+    let v: Vec<int> = Vec::new();
+    println!("{}", v.first().unwrap());
+}

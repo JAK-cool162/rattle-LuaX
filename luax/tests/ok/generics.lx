@@ -1,0 +1,61 @@
+struct Stack<T> { items: Vec<T> }
+
+impl<T> Stack<T> {
+    fn new() -> Stack<T> { Stack { items: Vec::new() } }
+    fn push(&mut self, x: T) { self.items.push(x); }
+    fn pop(&mut self) -> Option<T> { self.items.pop() }
+    fn peek(&self) -> Option<T> { self.items.last() }
+    fn len(&self) -> int { self.items.len() }
+}
+
+struct Counter { n: int }
+impl Counter {
+    fn make() -> Counter { Counter { n: 0 } }
+    fn bump(&mut self) -> int { self.n += 1; self.n }
+}
+
+fn apply<T, U>(x: T, f: fn(T) -> U) -> U { f(x) }
+fn twice(f: fn(int) -> int, x: int) -> int { f(f(x)) }
+fn make_adder(k: int) -> fn(int) -> int { |x| x + k }
+fn first<T>(v: &Vec<T>) -> Option<T> { v.get(0) }
+
+fn safe_div(a: int, b: int) -> Result<int, str> {
+    if b == 0 { return Err("div by zero".to_string()); }
+    Ok(a / b)
+}
+fn calc(a: int, b: int, c: int) -> Result<int, str> {
+    let q = safe_div(a, b)?;
+    let r = safe_div(q, c)?;
+    Ok(r + 1)
+}
+fn first_even(v: &Vec<int>) -> Option<int> {
+    let x = v.find(|n| n % 2 == 0)?;
+    Some(x * 10)
+}
+
+fn main() {
+    let mut s: Stack<str> = Stack::new();
+    s.push("a".to_string());
+    s.push("b".to_string());
+    println!("{} {:?} {:?}", s.len(), s.peek(), s.pop());
+    println!("{:?} {:?} {:?}", s.pop(), s.pop(), s.len());
+    let mut c = Counter::make();
+    c.bump();
+    c.bump();
+    println!("{}", c.bump());
+    println!("{}", apply(5, |x| x * 3));
+    println!("{}", apply("hi", |s| s.len()));
+    println!("{}", twice(make_adder(10), 1));
+    let empty: Vec<int> = Vec::new();
+    println!("{:?} {:?}", first(&vec![9, 8]), first(&empty));
+    println!("{:?} {:?} {:?}", calc(100, 5, 2), calc(1, 0, 2), calc(10, 2, 0));
+    println!("{:?} {:?}", first_even(&vec![1, 3, 4]), first_even(&vec![1, 3]));
+    let mut total = 0;
+    let mut add = |x: int| { total += x; };
+    add(2);
+    add(40);
+    println!("{}", total);
+    let words = vec!["apple", "bob", "cat"];
+    let lens = words.iter().map(|w| w.len()).collect();
+    println!("{:?} {}", lens, lens.fold(0, |a, b| a + b));
+}

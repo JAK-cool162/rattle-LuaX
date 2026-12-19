@@ -1,0 +1,3 @@
+// expect: called `Result::unwrap()` on an `Err` value: "bad"
+fn f() -> Result<int, str> { Err("bad".to_string()) }
+fn main() { println!("{}", f().unwrap()); }

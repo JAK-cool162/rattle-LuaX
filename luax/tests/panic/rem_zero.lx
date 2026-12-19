@@ -1,0 +1,5 @@
+// expect: attempt to calculate the remainder with a divisor of zero
+fn main() {
+    let z = 0;
+    println!("{}", 10 % z);
+}

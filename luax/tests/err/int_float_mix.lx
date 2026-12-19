@@ -1,0 +1,5 @@
+fn main() {
+    let a = 3;
+    let b = 1.5;
+    println!("{}", a * b);
+}

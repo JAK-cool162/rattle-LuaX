@@ -1,0 +1,5 @@
+fn main() {
+    let o: Option<int> = Some(1);
+    let Some(x) = o;
+    println!("{}", x);
+}

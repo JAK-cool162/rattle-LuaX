@@ -1,0 +1,4 @@
+fn main() {
+    let mut m: HashMap<float, int> = HashMap::new();
+    m.insert(1.5, 2);
+}

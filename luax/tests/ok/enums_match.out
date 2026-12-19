@@ -1,0 +1,13 @@
+6
+zero small medium negative large 
+red blue
+big some none off
+got 3
+nothing
+3 2 1 
+Some(6) None
+3 -1
+Some(4)
+Ok(3) Err("boom!") true
+true
+true
